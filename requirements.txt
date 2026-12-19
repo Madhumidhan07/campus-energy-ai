@@ -11,7 +11,7 @@ python-multipart>=0.0.12,<1.0.0
 # Data Processing & Machine Learning
 pandas>=2.2.0,<4.0.0
 numpy>=2.0.0,<3.0.0
-scikit-learn>=1.5.0,<2.0.0
+scikit-learn==1.9.1
 joblib>=1.4.0,<2.0.0
 
 # Testing & HTTP Client
