@@ -216,6 +216,27 @@ class TestFastAPIBackend(unittest.TestCase):
             self.assertFalse(up_data["dataset"]["is_synthetic"])
             self.assertEqual(up_data["dataset"]["row_count"], 180)
             self.assertEqual(c.get("/api/health").json()["record_count"], 180)
+            active_resp = c.get("/api/dataset")
+            self.assertEqual(active_resp.status_code, 200)
+            active = active_resp.json()
+            self.assertEqual(active["filename"], "campus_real_30d.csv")
+            self.assertEqual(active["row_count"], 180)
+            self.assertEqual(active["building_count"], 6)
+            self.assertEqual(active["date_start"], up_data["dataset"]["date_start"])
+            self.assertEqual(active["date_end"], up_data["dataset"]["date_end"])
+            self.assertIsNotNone(active["uploaded_at_utc"])
+
+            # A newly created app using the same SQLite database retains active metadata.
+            c.close()
+            restart_app = create_app(
+                db_path=self.tmp_dir / "upload_test.db",
+                processed_csv_path=iso_processed,
+                models_dir=iso_models,
+            )
+            with TestClient(restart_app) as restarted:
+                restarted_active = restarted.get("/api/dataset").json()
+                self.assertEqual(restarted_active["filename"], "campus_real_30d.csv")
+                self.assertEqual(restarted_active["row_count"], 180)
 
 
 if __name__ == "__main__":

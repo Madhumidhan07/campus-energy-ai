@@ -5,10 +5,16 @@ from __future__ import annotations
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 
 from backend.app.config import settings
-from backend.app.schemas import DatasetUploadResponse
+from backend.app.database import fetch_active_dataset_meta
+from backend.app.schemas import DatasetSourceInfo, DatasetUploadResponse
 from backend.app.services.dataset_service import DatasetUploadError, process_dataset_upload
 
 router = APIRouter(tags=["Dataset Management"])
+
+
+@router.get("/dataset", response_model=DatasetSourceInfo, summary="Get the active dataset")
+async def get_active_dataset(request: Request) -> DatasetSourceInfo:
+    return DatasetSourceInfo(**fetch_active_dataset_meta(request.app.state.db_path))
 
 
 @router.post("/dataset/upload", response_model=DatasetUploadResponse, summary="Upload CSV dataset and retrain model")

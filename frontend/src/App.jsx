@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
 import {
   BarChart3, Bell, Building2, Database, LayoutDashboard, Leaf, Menu,
@@ -62,23 +62,51 @@ function DatasetManagement() {
   const [file, setFile] = useState(null);
   const [synthetic, setSynthetic] = useState(false);
   const [result, setResult] = useState(null);
+  const [activeDataset, setActiveDataset] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const uploadInProgress = useRef(false);
+
+  useEffect(() => {
+    let active = true;
+    api.get("/dataset")
+      .then(({ data }) => {
+        if (active) setActiveDataset(data);
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError.response?.data?.detail || requestError.message || "Unable to load active dataset");
+      });
+    return () => { active = false; };
+  }, []);
 
   const upload = async (event) => {
     event.preventDefault();
+    if (uploadInProgress.current) return;
+    if (publicDemoMode) return;
     if (!file) return setError("Select a CSV file.");
     const form = new FormData();
     form.append("file", file);
     form.append("is_synthetic", String(synthetic));
+    uploadInProgress.current = true;
     setLoading(true);
     setError("");
     try {
-      const { data } = await api.post("/dataset/upload", form, { headers: { "Content-Type": "multipart/form-data" } });
+      const { data } = await api.post("/dataset/upload", form, {
+        timeout: 300000,
+        headers: { "Content-Type": "multipart/form-data" },
+      });
       setResult(data);
+      setActiveDataset(data.dataset);
+      window.dispatchEvent(new Event("dataset-uploaded"));
     } catch (requestError) {
-      setError(requestError.response?.data?.detail || requestError.message);
+      if (requestError.code === "ECONNABORTED" || requestError.message?.includes("timeout")) {
+        setError("Dataset upload timed out. The server may still be validating or retraining; please wait and check the dataset status before retrying.");
+      } else {
+        const detail = requestError.response?.data?.detail;
+        setError(typeof detail === "string" ? detail : detail?.message || requestError.message || "Dataset upload failed.");
+      }
     } finally {
+      uploadInProgress.current = false;
       setLoading(false);
     }
   };
@@ -92,19 +120,24 @@ function DatasetManagement() {
           <form className="upload" onSubmit={upload}>
             <label className="drop"><UploadCloud /><strong>{file?.name || "Choose CSV file"}</strong><input type="file" accept=".csv,text/csv" disabled={publicDemoMode} onChange={(event) => setFile(event.target.files?.[0])} /></label>
             <label className="checkbox"><input type="checkbox" checked={synthetic} disabled={publicDemoMode} onChange={(event) => setSynthetic(event.target.checked)} /> Dataset is synthetic demonstration data</label>
-            <button className="primary" disabled={loading || publicDemoMode}>{loading ? "Uploading..." : "Upload & retrain"}</button>
+            {loading && <div className="loading" role="status"><RefreshCw className="spin" /> Validating dataset and retraining Random Forest model...</div>}
+            <button className="primary" disabled={loading || publicDemoMode}>{loading ? "Please wait..." : "Upload & retrain"}</button>
           </form>
         </Card>
         <Card title="Upload result">
           {error && <div className="error-state"><AlertTriangle /> {error}</div>}
-          {result ? (
+          {(activeDataset || result?.dataset) ? (
             <dl className="details">
-              <div><dt>Status</dt><dd>{result.status}</dd></div>
-              <div><dt>Dataset</dt><dd>{result.dataset?.dataset_label}</dd></div>
-              <div><dt>Rows</dt><dd>{result.dataset?.row_count}</dd></div>
-              <div><dt>Buildings</dt><dd>{result.dataset?.building_count}</dd></div>
+              {result?.status && <div><dt>Status</dt><dd>{result.status}</dd></div>}
+              <div><dt>Filename</dt><dd>{(activeDataset || result?.dataset)?.filename}</dd></div>
+              <div><dt>Dataset type</dt><dd>{(activeDataset || result?.dataset)?.is_synthetic ? "Synthetic" : "Real campus data"}</dd></div>
+              <div><dt>Dataset</dt><dd>{(activeDataset || result?.dataset)?.dataset_label}</dd></div>
+              <div><dt>Rows</dt><dd>{(activeDataset || result?.dataset)?.row_count}</dd></div>
+              <div><dt>Buildings</dt><dd>{(activeDataset || result?.dataset)?.building_count}</dd></div>
+              <div><dt>Date range</dt><dd>{(activeDataset || result?.dataset)?.date_start} to {(activeDataset || result?.dataset)?.date_end}</dd></div>
+              <div><dt>Uploaded at</dt><dd>{(activeDataset || result?.dataset)?.uploaded_at_utc}</dd></div>
             </dl>
-          ) : <Empty text="No dataset uploaded in this session" />}
+          ) : <Empty text="No active dataset available" />}
         </Card>
       </div>
     </>

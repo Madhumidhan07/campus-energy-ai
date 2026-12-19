@@ -9,21 +9,29 @@ export function useGet(path) {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError("");
-    api.get(path)
-      .then(({ data: responseData }) => {
-        if (active) setData(responseData);
-      })
-      .catch((requestError) => {
-        if (active) {
-          setError(requestError.response?.data?.detail || requestError.message || "Unable to load data");
-        }
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => { active = false; };
+    const load = () => {
+      setLoading(true);
+      setError("");
+      api.get(path)
+        .then(({ data: responseData }) => {
+          if (active) setData(responseData);
+        })
+        .catch((requestError) => {
+          if (active) {
+            setError(requestError.response?.data?.detail || requestError.message || "Unable to load data");
+          }
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    };
+    const refresh = () => load();
+    load();
+    window.addEventListener("dataset-uploaded", refresh);
+    return () => {
+      active = false;
+      window.removeEventListener("dataset-uploaded", refresh);
+    };
   }, [path]);
 
   return { data, loading, error };
