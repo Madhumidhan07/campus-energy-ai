@@ -1,0 +1,59 @@
+{
+  "target_column": "energy_consumption_kwh",
+  "raw_feature_columns": [
+    "building_id",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "lag_1",
+    "lag_7",
+    "rolling_mean_7"
+  ],
+  "categorical_features": [
+    "building_id"
+  ],
+  "numeric_features": [
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "lag_1",
+    "lag_7",
+    "rolling_mean_7"
+  ],
+  "encoded_building_columns": [
+    "building_id_BLD-01",
+    "building_id_BLD-02",
+    "building_id_BLD-03",
+    "building_id_BLD-04",
+    "building_id_BLD-05",
+    "building_id_BLD-06"
+  ],
+  "transformed_feature_names": [
+    "building_id_BLD-01",
+    "building_id_BLD-02",
+    "building_id_BLD-03",
+    "building_id_BLD-04",
+    "building_id_BLD-05",
+    "building_id_BLD-06",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "lag_1",
+    "lag_7",
+    "rolling_mean_7"
+  ],
+  "building_categories": [
+    "BLD-01",
+    "BLD-02",
+    "BLD-03",
+    "BLD-04",
+    "BLD-05",
+    "BLD-06"
+  ],
+  "lag_definitions": {
+    "lag_1": "Prior 1-day consumption per building_id",
+    "lag_7": "Prior 7-day consumption per building_id",
+    "rolling_mean_7": "7-day rolling mean shifted by 1 day per building_id (t-7..t-1)"
+  },
+  "leakage_prevention": "Lags and rolling means computed per building_id with shift(1); OneHotEncoder fit exclusively on chronological training split."
+}

@@ -1,0 +1,311 @@
+{
+  "is_synthetic_dataset": true,
+  "dataset_label": "SYNTHETIC DEMONSTRATION RESULTS (365-day synthetic campus dataset)",
+  "model_type": "RandomForestRegressor",
+  "baseline_type": "Persistence (lag_1 for 1-step; last observed value for multi-day backtest)",
+  "test_cutoff_date": "2026-10-07",
+  "test_date_start": "2026-10-07",
+  "test_date_end": "2026-12-17",
+  "test_record_count": 432,
+  "one_step_evaluation": {
+    "description": "One-step-ahead test evaluation using observed prior lags (distinct from recursive multi-day forecasting).",
+    "overall": {
+      "random_forest": {
+        "n_samples": 432,
+        "mae": 27.7905,
+        "rmse": 36.4176,
+        "r2": 0.9698,
+        "mape_percent": 5.3664,
+        "zero_actual_count": 0,
+        "mape_note": "Calculated over non-zero actual values."
+      },
+      "persistence_baseline": {
+        "n_samples": 432,
+        "mae": 96.9488,
+        "rmse": 165.5626,
+        "r2": 0.3751,
+        "mape_percent": 22.2203,
+        "zero_actual_count": 0,
+        "mape_note": "Calculated over non-zero actual values."
+      },
+      "mae_improvement_vs_baseline": 69.1583,
+      "rmse_improvement_vs_baseline": 129.145
+    },
+    "by_building": [
+      {
+        "building_id": "BLD-01",
+        "building_name": "Main Block",
+        "random_forest": {
+          "n_samples": 72,
+          "mae": 32.8182,
+          "rmse": 41.179,
+          "r2": 0.9543,
+          "mape_percent": 4.8147,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "persistence_baseline": {
+          "n_samples": 72,
+          "mae": 147.3882,
+          "rmse": 229.0186,
+          "r2": -0.4124,
+          "mape_percent": 23.5645,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "mae_improvement_vs_baseline": 114.57
+      },
+      {
+        "building_id": "BLD-02",
+        "building_name": "Computer Lab",
+        "random_forest": {
+          "n_samples": 72,
+          "mae": 27.1685,
+          "rmse": 35.1496,
+          "r2": 0.8621,
+          "mape_percent": 5.1796,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "persistence_baseline": {
+          "n_samples": 72,
+          "mae": 74.9492,
+          "rmse": 108.8815,
+          "r2": -0.3228,
+          "mape_percent": 14.2419,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "mae_improvement_vs_baseline": 47.7807
+      },
+      {
+        "building_id": "BLD-03",
+        "building_name": "Library",
+        "random_forest": {
+          "n_samples": 72,
+          "mae": 24.4593,
+          "rmse": 29.3688,
+          "r2": 0.7435,
+          "mape_percent": 5.2531,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "persistence_baseline": {
+          "n_samples": 72,
+          "mae": 50.6849,
+          "rmse": 72.6281,
+          "r2": -0.5684,
+          "mape_percent": 11.0811,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "mae_improvement_vs_baseline": 26.2256
+      },
+      {
+        "building_id": "BLD-04",
+        "building_name": "Mechanical Block",
+        "random_forest": {
+          "n_samples": 72,
+          "mae": 29.7936,
+          "rmse": 38.9156,
+          "r2": 0.9697,
+          "mape_percent": 5.5476,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "persistence_baseline": {
+          "n_samples": 72,
+          "mae": 171.8472,
+          "rmse": 267.3241,
+          "r2": -0.4318,
+          "mape_percent": 36.1207,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "mae_improvement_vs_baseline": 142.0536
+      },
+      {
+        "building_id": "BLD-05",
+        "building_name": "Hostel",
+        "random_forest": {
+          "n_samples": 72,
+          "mae": 36.3056,
+          "rmse": 46.1433,
+          "r2": 0.5049,
+          "mape_percent": 4.7719,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "persistence_baseline": {
+          "n_samples": 72,
+          "mae": 47.2451,
+          "rmse": 60.659,
+          "r2": 0.1444,
+          "mape_percent": 6.2656,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "mae_improvement_vs_baseline": 10.9395
+      },
+      {
+        "building_id": "BLD-06",
+        "building_name": "Administration Block",
+        "random_forest": {
+          "n_samples": 72,
+          "mae": 16.1978,
+          "rmse": 22.8043,
+          "r2": 0.9633,
+          "mape_percent": 6.6315,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "persistence_baseline": {
+          "n_samples": 72,
+          "mae": 89.5785,
+          "rmse": 140.5155,
+          "r2": -0.3938,
+          "mape_percent": 42.0483,
+          "zero_actual_count": 0,
+          "mape_note": "Calculated over non-zero actual values."
+        },
+        "mae_improvement_vs_baseline": 73.3807
+      }
+    ]
+  },
+  "recursive_backtesting": {
+    "description": "Multi-day recursive historical backtesting within the test window using only observations up to each origin date.",
+    "horizon_7_days": {
+      "horizon_days": 7,
+      "feasible": true,
+      "evaluation_type": "recursive_7d_historical_backtest",
+      "origin_count": 10,
+      "origin_dates": [
+        "2026-10-06",
+        "2026-10-13",
+        "2026-10-20",
+        "2026-10-27",
+        "2026-11-03",
+        "2026-11-10",
+        "2026-11-17",
+        "2026-11-24",
+        "2026-12-01",
+        "2026-12-08"
+      ],
+      "random_forest": {
+        "n_samples": 420,
+        "mae": 33.1466,
+        "rmse": 43.278,
+        "r2": 0.9574,
+        "mape_percent": 6.5218,
+        "zero_actual_count": 0,
+        "mape_note": "Calculated over non-zero actual values."
+      },
+      "persistence_baseline_flat": {
+        "n_samples": 420,
+        "mae": 99.0194,
+        "rmse": 164.7299,
+        "r2": 0.3822,
+        "mape_percent": 32.8417,
+        "zero_actual_count": 0,
+        "mape_note": "Calculated over non-zero actual values."
+      },
+      "mae_improvement_vs_baseline": 65.8728
+    },
+    "horizon_30_days": {
+      "horizon_days": 30,
+      "feasible": true,
+      "evaluation_type": "recursive_30d_historical_backtest",
+      "origin_count": 4,
+      "origin_dates": [
+        "2026-10-06",
+        "2026-10-20",
+        "2026-11-03",
+        "2026-11-17"
+      ],
+      "random_forest": {
+        "n_samples": 720,
+        "mae": 34.5223,
+        "rmse": 45.8045,
+        "r2": 0.951,
+        "mape_percent": 6.9515,
+        "zero_actual_count": 0,
+        "mape_note": "Calculated over non-zero actual values."
+      },
+      "persistence_baseline_flat": {
+        "n_samples": 720,
+        "mae": 96.8985,
+        "rmse": 159.734,
+        "r2": 0.4045,
+        "mape_percent": 30.6856,
+        "zero_actual_count": 0,
+        "mape_note": "Calculated over non-zero actual values."
+      },
+      "mae_improvement_vs_baseline": 62.3762
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "lag_7",
+      "importance": 0.953176
+    },
+    {
+      "feature": "lag_1",
+      "importance": 0.022892
+    },
+    {
+      "feature": "rolling_mean_7",
+      "importance": 0.011192
+    },
+    {
+      "feature": "month",
+      "importance": 0.004302
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.003393
+    },
+    {
+      "feature": "building_id_BLD-04",
+      "importance": 0.001101
+    },
+    {
+      "feature": "building_id_BLD-05",
+      "importance": 0.000871
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.000776
+    },
+    {
+      "feature": "building_id_BLD-01",
+      "importance": 0.00076
+    },
+    {
+      "feature": "building_id_BLD-06",
+      "importance": 0.000584
+    },
+    {
+      "feature": "building_id_BLD-03",
+      "importance": 0.000541
+    },
+    {
+      "feature": "building_id_BLD-02",
+      "importance": 0.000411
+    }
+  ],
+  "artifacts": {
+    "actual_vs_predicted_csv": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\energy-forecasting\\data\\processed\\actual_vs_predicted.csv",
+    "charts": {
+      "png": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\energy-forecasting\\models\\evaluation_charts\\actual_vs_predicted.png",
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\energy-forecasting\\models\\evaluation_charts\\residual_plot.png",
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\energy-forecasting\\models\\evaluation_charts\\feature_importance.png"
+      ],
+      "html": [
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\energy-forecasting\\models\\evaluation_charts\\actual_vs_predicted.html",
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\energy-forecasting\\models\\evaluation_charts\\residual_plot.html",
+        "C:\\Users\\ADMIN\\OneDrive\\Desktop\\energy-forecasting\\models\\evaluation_charts\\feature_importance.html"
+      ]
+    }
+  }
+}

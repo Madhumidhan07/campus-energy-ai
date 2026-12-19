@@ -1,0 +1,325 @@
+{
+  "is_synthetic_dataset": true,
+  "dataset_label": "SYNTHETIC DEMONSTRATION DATASET (365 days, 6 campus buildings)",
+  "overall_statistics": {
+    "total_records": 2190,
+    "building_count": 6,
+    "days_covered": 365,
+    "date_start": "2025-12-18",
+    "date_end": "2026-12-17",
+    "total_consumption_kwh": 1273530.64,
+    "mean_kwh": 581.52,
+    "std_kwh": 220.82,
+    "min_kwh": 55.27,
+    "q25_kwh": 403.47,
+    "median_kwh": 581.64,
+    "q75_kwh": 766.77,
+    "max_kwh": 1178.39
+  },
+  "weekday_vs_weekend_overall": {
+    "weekday_mean_kwh": 647.82,
+    "weekend_mean_kwh": 415.14,
+    "weekend_vs_weekday_pct": -35.92
+  },
+  "building_summaries": [
+    {
+      "building_id": "BLD-01",
+      "building_name": "Main Block",
+      "records": 365,
+      "floor_area_sqm": 6200.0,
+      "total_kwh": 278350.53,
+      "mean_kwh": 762.6,
+      "std_kwh": 215.04,
+      "min_kwh": 309.71,
+      "q25_kwh": 524.45,
+      "median_kwh": 832.67,
+      "q75_kwh": 924.72,
+      "max_kwh": 1178.39,
+      "mean_kwh_per_sqm": 0.123,
+      "weekday_mean_kwh": 887.55,
+      "weekend_mean_kwh": 449.04,
+      "weekend_vs_weekday_pct": -49.41
+    },
+    {
+      "building_id": "BLD-02",
+      "building_name": "Computer Lab",
+      "records": 365,
+      "floor_area_sqm": 2800.0,
+      "total_kwh": 210962.22,
+      "mean_kwh": 577.98,
+      "std_kwh": 107.2,
+      "min_kwh": 319.47,
+      "q25_kwh": 494.9,
+      "median_kwh": 603.11,
+      "q75_kwh": 661.98,
+      "max_kwh": 776.75,
+      "mean_kwh_per_sqm": 0.2064,
+      "weekday_mean_kwh": 634.91,
+      "weekend_mean_kwh": 435.11,
+      "weekend_vs_weekday_pct": -31.47
+    },
+    {
+      "building_id": "BLD-03",
+      "building_name": "Library",
+      "records": 365,
+      "floor_area_sqm": 3500.0,
+      "total_kwh": 171955.01,
+      "mean_kwh": 471.11,
+      "std_kwh": 66.09,
+      "min_kwh": 239.3,
+      "q25_kwh": 431.47,
+      "median_kwh": 483.6,
+      "q75_kwh": 519.67,
+      "max_kwh": 624.62,
+      "mean_kwh_per_sqm": 0.1346,
+      "weekday_mean_kwh": 500.71,
+      "weekend_mean_kwh": 396.81,
+      "weekend_vs_weekday_pct": -20.75
+    },
+    {
+      "building_id": "BLD-04",
+      "building_name": "Mechanical Block",
+      "records": 365,
+      "floor_area_sqm": 4500.0,
+      "total_kwh": 226664.88,
+      "mean_kwh": 621.0,
+      "std_kwh": 226.31,
+      "min_kwh": 113.21,
+      "q25_kwh": 354.91,
+      "median_kwh": 731.55,
+      "q75_kwh": 789.52,
+      "max_kwh": 894.21,
+      "mean_kwh_per_sqm": 0.138,
+      "weekday_mean_kwh": 757.88,
+      "weekend_mean_kwh": 277.48,
+      "weekend_vs_weekday_pct": -63.39
+    },
+    {
+      "building_id": "BLD-05",
+      "building_name": "Hostel",
+      "records": 365,
+      "floor_area_sqm": 5400.0,
+      "total_kwh": 276328.97,
+      "mean_kwh": 757.07,
+      "std_kwh": 89.99,
+      "min_kwh": 542.07,
+      "q25_kwh": 689.12,
+      "median_kwh": 757.5,
+      "q75_kwh": 820.22,
+      "max_kwh": 994.17,
+      "mean_kwh_per_sqm": 0.1402,
+      "weekday_mean_kwh": 733.33,
+      "weekend_mean_kwh": 816.64,
+      "weekend_vs_weekday_pct": 11.36
+    },
+    {
+      "building_id": "BLD-06",
+      "building_name": "Administration Block",
+      "records": 365,
+      "floor_area_sqm": 2200.0,
+      "total_kwh": 109269.03,
+      "mean_kwh": 299.37,
+      "std_kwh": 120.09,
+      "min_kwh": 55.27,
+      "q25_kwh": 154.91,
+      "median_kwh": 361.34,
+      "q75_kwh": 386.14,
+      "max_kwh": 436.87,
+      "mean_kwh_per_sqm": 0.1361,
+      "weekday_mean_kwh": 372.54,
+      "weekend_mean_kwh": 115.72,
+      "weekend_vs_weekday_pct": -68.94
+    }
+  ],
+  "monthly_summary": [
+    {
+      "year_month": "2025-12",
+      "total_kwh": 51366.75,
+      "mean_daily_per_building_kwh": 611.51,
+      "records": 84
+    },
+    {
+      "year_month": "2026-01",
+      "total_kwh": 114814.57,
+      "mean_daily_per_building_kwh": 617.28,
+      "records": 186
+    },
+    {
+      "year_month": "2026-02",
+      "total_kwh": 100015.64,
+      "mean_daily_per_building_kwh": 595.33,
+      "records": 168
+    },
+    {
+      "year_month": "2026-03",
+      "total_kwh": 107604.42,
+      "mean_daily_per_building_kwh": 578.52,
+      "records": 186
+    },
+    {
+      "year_month": "2026-04",
+      "total_kwh": 112096.76,
+      "mean_daily_per_building_kwh": 622.76,
+      "records": 180
+    },
+    {
+      "year_month": "2026-05",
+      "total_kwh": 118142.02,
+      "mean_daily_per_building_kwh": 635.17,
+      "records": 186
+    },
+    {
+      "year_month": "2026-06",
+      "total_kwh": 113363.04,
+      "mean_daily_per_building_kwh": 629.79,
+      "records": 180
+    },
+    {
+      "year_month": "2026-07",
+      "total_kwh": 94255.07,
+      "mean_daily_per_building_kwh": 506.75,
+      "records": 186
+    },
+    {
+      "year_month": "2026-08",
+      "total_kwh": 92126.57,
+      "mean_daily_per_building_kwh": 495.3,
+      "records": 186
+    },
+    {
+      "year_month": "2026-09",
+      "total_kwh": 100504.18,
+      "mean_daily_per_building_kwh": 558.36,
+      "records": 180
+    },
+    {
+      "year_month": "2026-10",
+      "total_kwh": 104631.58,
+      "mean_daily_per_building_kwh": 562.54,
+      "records": 186
+    },
+    {
+      "year_month": "2026-11",
+      "total_kwh": 101707.89,
+      "mean_daily_per_building_kwh": 565.04,
+      "records": 180
+    },
+    {
+      "year_month": "2026-12",
+      "total_kwh": 62902.15,
+      "mean_daily_per_building_kwh": 616.69,
+      "records": 102
+    }
+  ],
+  "outlier_analysis": [
+    {
+      "building_id": "BLD-01",
+      "building_name": "Main Block",
+      "q1_kwh": 524.45,
+      "q3_kwh": 924.72,
+      "iqr_kwh": 400.27,
+      "lower_fence_kwh": -75.95,
+      "upper_fence_kwh": 1525.12,
+      "iqr_outlier_count": 0,
+      "zscore_outlier_count": 0,
+      "flagged_readings_sample": [],
+      "action_taken": "Flagged for inspection only; all valid readings retained."
+    },
+    {
+      "building_id": "BLD-02",
+      "building_name": "Computer Lab",
+      "q1_kwh": 494.9,
+      "q3_kwh": 661.98,
+      "iqr_kwh": 167.08,
+      "lower_fence_kwh": 244.28,
+      "upper_fence_kwh": 912.6,
+      "iqr_outlier_count": 0,
+      "zscore_outlier_count": 0,
+      "flagged_readings_sample": [],
+      "action_taken": "Flagged for inspection only; all valid readings retained."
+    },
+    {
+      "building_id": "BLD-03",
+      "building_name": "Library",
+      "q1_kwh": 431.47,
+      "q3_kwh": 519.67,
+      "iqr_kwh": 88.2,
+      "lower_fence_kwh": 299.17,
+      "upper_fence_kwh": 651.97,
+      "iqr_outlier_count": 3,
+      "zscore_outlier_count": 1,
+      "flagged_readings_sample": [
+        {
+          "timestamp": "2026-07-25",
+          "energy_consumption_kwh": 287.56
+        },
+        {
+          "timestamp": "2026-07-26",
+          "energy_consumption_kwh": 239.3
+        },
+        {
+          "timestamp": "2026-08-23",
+          "energy_consumption_kwh": 279.72
+        }
+      ],
+      "action_taken": "Flagged for inspection only; all valid readings retained."
+    },
+    {
+      "building_id": "BLD-04",
+      "building_name": "Mechanical Block",
+      "q1_kwh": 354.91,
+      "q3_kwh": 789.52,
+      "iqr_kwh": 434.61,
+      "lower_fence_kwh": -297.0,
+      "upper_fence_kwh": 1441.43,
+      "iqr_outlier_count": 0,
+      "zscore_outlier_count": 0,
+      "flagged_readings_sample": [],
+      "action_taken": "Flagged for inspection only; all valid readings retained."
+    },
+    {
+      "building_id": "BLD-05",
+      "building_name": "Hostel",
+      "q1_kwh": 689.12,
+      "q3_kwh": 820.22,
+      "iqr_kwh": 131.1,
+      "lower_fence_kwh": 492.47,
+      "upper_fence_kwh": 1016.87,
+      "iqr_outlier_count": 0,
+      "zscore_outlier_count": 0,
+      "flagged_readings_sample": [],
+      "action_taken": "Flagged for inspection only; all valid readings retained."
+    },
+    {
+      "building_id": "BLD-06",
+      "building_name": "Administration Block",
+      "q1_kwh": 154.91,
+      "q3_kwh": 386.14,
+      "iqr_kwh": 231.23,
+      "lower_fence_kwh": -191.93,
+      "upper_fence_kwh": 732.98,
+      "iqr_outlier_count": 0,
+      "zscore_outlier_count": 0,
+      "flagged_readings_sample": [],
+      "action_taken": "Flagged for inspection only; all valid readings retained."
+    }
+  ],
+  "generated_charts": {
+    "png": [
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\01_daily_consumption_trends.png",
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\02_building_wise_consumption.png",
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\03_monthly_consumption.png",
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\04_weekday_vs_weekend.png",
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\05_consumption_distribution.png",
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\06_outlier_analysis.png"
+    ],
+    "html": [
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\01_daily_consumption_trends.html",
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\02_building_wise_consumption.html",
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\03_monthly_consumption.html",
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\04_weekday_vs_weekend.html",
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\05_consumption_distribution.html",
+      "C:\\Users\\ADMIN\\Desktop\\energy-forecasting\\data\\processed\\eda_charts\\06_outlier_analysis.html"
+    ]
+  }
+}

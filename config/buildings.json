@@ -1,0 +1,79 @@
+{
+  "campus_name": "Demo University Campus",
+  "dataset_notice": "Synthetic demonstration configuration; adjust capacities and thresholds to match real campus meters.",
+  "buildings": [
+    {
+      "building_id": "BLD-01",
+      "building_name": "Main Block",
+      "category": "Academic",
+      "floor_area_sqm": 6200,
+      "base_load_kwh": 850.0,
+      "weekend_factor": 0.45,
+      "summer_boost": 1.18,
+      "winter_boost": 1.06,
+      "alert_threshold_kwh": 1100.0,
+      "description": "Central lecture halls, seminar rooms, and faculty offices."
+    },
+    {
+      "building_id": "BLD-02",
+      "building_name": "Computer Lab",
+      "category": "IT & Computing",
+      "floor_area_sqm": 2800,
+      "base_load_kwh": 620.0,
+      "weekend_factor": 0.65,
+      "summer_boost": 1.15,
+      "winter_boost": 1.02,
+      "alert_threshold_kwh": 800.0,
+      "description": "High-density workstation labs, server racks, and precision cooling."
+    },
+    {
+      "building_id": "BLD-03",
+      "building_name": "Library",
+      "category": "Academic Support",
+      "floor_area_sqm": 3500,
+      "base_load_kwh": 480.0,
+      "weekend_factor": 0.72,
+      "summer_boost": 1.14,
+      "winter_boost": 1.08,
+      "alert_threshold_kwh": 650.0,
+      "description": "Central reading halls, digital archives, and extended-hours study zones."
+    },
+    {
+      "building_id": "BLD-04",
+      "building_name": "Mechanical Block",
+      "category": "Engineering Workshops",
+      "floor_area_sqm": 4500,
+      "base_load_kwh": 740.0,
+      "weekend_factor": 0.30,
+      "summer_boost": 1.10,
+      "winter_boost": 1.03,
+      "alert_threshold_kwh": 980.0,
+      "description": "Heavy machinery labs, CNC workshops, and materials testing bays."
+    },
+    {
+      "building_id": "BLD-05",
+      "building_name": "Hostel",
+      "category": "Residential",
+      "floor_area_sqm": 5400,
+      "base_load_kwh": 690.0,
+      "weekend_factor": 1.12,
+      "summer_boost": 1.22,
+      "winter_boost": 1.16,
+      "alert_threshold_kwh": 950.0,
+      "description": "Student residential wings, common rooms, and water heating systems."
+    },
+    {
+      "building_id": "BLD-06",
+      "building_name": "Administration Block",
+      "category": "Administrative",
+      "floor_area_sqm": 2200,
+      "base_load_kwh": 360.0,
+      "weekend_factor": 0.25,
+      "summer_boost": 1.16,
+      "winter_boost": 1.05,
+      "alert_threshold_kwh": 480.0,
+      "description": "Administrative offices, admissions, finance, and conference suites."
+    }
+  ]
+}
+

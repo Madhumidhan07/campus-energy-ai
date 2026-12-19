@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+npm-debug.log*
+
+# Data & Databases (keep sample CSV and README tracked)
+data/processed/*.csv
+!data/processed/processed_energy.csv
+data/processed/*.parquet
+data/uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Trained models (generated in Phase 3)
+# Runtime-generated or environment-specific artifacts may be ignored, while
+# deployment-required baseline artifacts are explicitly preserved below.
+models/*.joblib
+models/*.json
+!models/energy_model.joblib
+!models/metrics.json
+!models/feature_columns.json
+!models/model_metadata.json
+
+# Notebooks checkpoints
+notebooks/.ipynb_checkpoints/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
