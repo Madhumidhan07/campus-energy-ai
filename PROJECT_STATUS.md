@@ -2,99 +2,111 @@
 
 ## Project
 
-Smart Energy Consumption Forecasting for Campus Buildings (Campus Energy AI)
+Campus Energy AI — Smart Energy Consumption Forecasting for Campus Buildings
 
-## Current project path
+## Repository
 
-`C:\Users\ADMIN\Desktop\energy-forecasting`
+- Local project path: `C:\Users\ADMIN\Desktop\energy-forecasting`
+- GitHub: https://github.com/Madhumidhan07/campus-energy-ai
+- Live frontend: https://campus-energy-ai-ebon.vercel.app/
+- Live backend: https://campus-energy-ai.onrender.com
+- API docs: https://campus-energy-ai.onrender.com/docs
+
+No automatic commit or push is performed for repository documentation or application work.
 
 ## Technology
 
-- Frontend: React, Vite, Axios, Recharts, React Router, Lucide React
+- Frontend: React 18, Vite, Axios, Recharts, React Router 7, Lucide React
 - Backend: FastAPI, Python
-- Machine Learning: Random Forest Regressor
-- Database: SQLite
-- Dataset: CSV
+- Machine learning: Random Forest Regressor
+- Persistence: SQLite
+- Data: synthetic CSV
+- Deployment preparation: Docker, Render and Vercel
 
-## Completed phases
+## Completed Work
 
-- Phase 1: Project Setup and Dataset - Completed
-- Phase 2: Data Preprocessing and EDA - Completed
-- Phase 3: Machine Learning Model - Completed
-- Phase 4: FastAPI Backend - Completed
-- Phase 5: React Frontend Development - Completed
-- Phase 6: Full-stack Integration and Optimization - Completed
-- Phase 7: Final Testing, Documentation and Deployment Preparation - Completed
+- Synthetic dataset, preprocessing and feature engineering workflow.
+- Random Forest training and serialized model artifacts.
+- FastAPI health, dashboard, buildings/history, forecast, analytics, metrics, alerts/recommendations and dataset routes.
+- React dashboard pages and responsive application shell.
+- Public demonstration-mode backend guard and frontend write restrictions.
+- Dataset upload validation, staged retraining and artifact/database promotion.
+- Five-minute dataset upload timeout only for the upload endpoint.
+- Duplicate dataset upload prevention while a request is in progress.
+- Active dataset metadata persistence in SQLite and `GET /api/dataset`.
+- Dataset Management active-dataset fetch and persisted metadata display.
+- Frontend dataset-upload refresh events for mounted API-backed pages.
+- Render and Vercel deployment configuration files.
+- Portfolio README with live links, architecture, metrics and Windows setup instructions.
 
-No Phase 7 live deployment is performed; this phase prepares and documents deployment.
+## Synthetic Dataset and Metrics
 
-## Phase 7 verification
+The original/project dataset is synthetic: 365 days across 6 buildings, 2,190 committed raw records.
 
-- Frontend production build passed in 5.58 seconds after React Router upgrade.
-- Python regression suite passed: 31 tests, 0 failures, 8.425 seconds.
-- npm audit reports 0 vulnerabilities.
-- React Router upgraded from 6.x to 7.18.8 after review; no `npm audit fix --force` was used.
-- @rollup/wasm-node override remains configured.
-- Public-demo dataset upload guard verified: HTTP 403 with write operations disabled.
-- 18 building/horizon forecast combinations were reported verified during Phase 6.
-- Isolated dataset upload was verified successfully in temporary application paths.
-- Required model and synthetic dataset artifacts exist for current repository/deployment preparation.
-- Starlette 1.10.0 / httpx 0.28.1 TestClient deprecation warning remains known.
+Committed production [models/metrics.json](models/metrics.json) records:
 
-## Model metrics
+- One-step Random Forest MAE: 20.4207 kWh
+- One-step Random Forest RMSE: 25.9490 kWh
+- One-step Random Forest R²: 0.9719
+- One-step Random Forest MAPE: 4.1044%
+- Recursive 7-day Random Forest MAE: 21.0064 kWh
+- Recursive 30-day Random Forest MAE: 24.8436 kWh
 
-Synthetic one-step test results:
+These metrics describe synthetic demonstration data. One-step evaluation uses observed prior lags and is not the same task as recursive multi-day forecasting.
 
-- MAE: 27.7905 kWh
-- RMSE: 36.4176 kWh
-- R2: 0.9698
-- MAPE: 5.3664%
-- Persistence baseline MAE: 96.9488 kWh
+The metrics file does not contain a separate committed recursive 1-day historical-backtest table, although the live forecast API supports a 1-day horizon.
 
-These metrics describe synthetic demonstration data, not verified real-world performance. R2 is a regression goodness-of-fit coefficient, not classification accuracy.
+## Verification Status
 
-## API endpoints
+### Passed
 
-- `GET /api/health`
-- `GET /api/dashboard`
-- `GET /api/buildings`
-- `GET /api/history/{building_id}`
-- `POST /api/forecast`
-- `GET /api/analytics`
-- `GET /api/model/metrics`
-- `GET /api/alerts`
-- `GET /api/recommendations`
-- `POST /api/dataset/upload`
+- Frontend production build passed.
+- Dataset upload and active-dataset persistence focused test passed.
+- Synthetic live upload/retraining completed successfully in isolated testing.
+- Backend active-dataset metadata remained available after restart in local verification.
+- Production dataset/database/model artifacts were backed up and restored during persistence testing.
 
-## Security and public demonstration
+### Automated Test Result
 
-- Dataset upload/model retraining is disabled when `PUBLIC_DEMO_MODE=true`.
-- Frontend public-demo mode is controlled by `VITE_PUBLIC_DEMO_MODE=true`.
-- Authentication/authorization is not implemented. Do not publicly expose write operations without adding it.
-- Upload limits, UTF-8 validation and CSV/model validation remain in the backend.
-- Production CORS must be limited to exact approved frontend origins.
+- Python suite observed: 30 passed, 1 failed.
+- The remaining failure hard-codes expected Random Forest MAE 27.7905 kWh in `tests/test_api.py`, while committed `models/metrics.json` reports 20.4207 kWh.
+- Starlette TestClient emits a known httpx deprecation warning.
 
-## Deployment prerequisites
+The metric assertion needs alignment or a controlled metrics-update workflow; documentation-only updates should not change it silently.
 
-- Approve and configure GitHub remote/repository.
-- Approve public hosting.
-- Configure Render backend environment variables and persistent filesystem/database strategy.
-- Configure Vercel frontend `VITE_API_BASE_URL` and SPA routing.
-- Set exact production CORS origins.
-- Decide between ephemeral SQLite demo resets and durable managed/persistent storage.
-- Add authentication/authorization before enabling dataset uploads publicly.
-- Include/serve required model artifacts and permitted synthetic demonstration data.
+### Remaining Verification
 
-## Repository state
+- Perform shared-browser navigation verification:
+  - Dataset Management → Dashboard/another page → Dataset Management.
+  - Browser refresh.
+  - Local backend restart.
+- Verify target Vercel/Render CORS and live cold-start behavior.
+- Verify live persistence behavior against the hosting provider's storage durability.
+- Reconcile the stale test metric fixture with committed production metrics.
+- Complete targeted React Router/browser regression testing.
+- Capture application UI screenshots for the README if the project maintainer wants them added.
 
-- Local Git repository initialized at the project root.
-- No remote configured or push performed.
-- Deployment-required model artifacts are preserved explicitly in `.gitignore`.
-- Environment files, dependencies caches, virtual environments, database files and generated frontend/backend artifacts remain excluded.
+## Public Demonstration Mode
 
-## Known unresolved issues
+- Backend: `PUBLIC_DEMO_MODE=true` disables dataset upload and model retraining with HTTP 403.
+- Frontend: `VITE_PUBLIC_DEMO_MODE=true` disables the write workflow.
+- Authentication and authorization are not implemented.
+- Public write operations must not be enabled without adding access control.
 
-- Starlette/httpx TestClient deprecation warning.
-- Browser automation request-count and viewport evidence may require manual verification in the target environment.
-- SQLite durability depends on hosting filesystem behavior.
-- React Router 7 is upgraded; v6-to-v7 application behavior should receive targeted browser regression testing.
+## Deployment Notes
+
+- Render free-tier services may cold-start and take additional time to become responsive.
+- Render ephemeral storage may lose SQLite/runtime uploads across restarts or redeployments.
+- Durable SQLite or managed database/object storage and durable model/artifact storage should be used when persistence is required.
+- Vercel needs the deployed backend `/api` base URL and public-demo environment setting.
+- Render CORS must match the exact deployed Vercel origin.
+- The Docker/Render deployment includes required project artifacts, subject to repository and provider configuration.
+
+## Known Issues and Limitations
+
+- Synthetic data is not real-world performance evidence.
+- The remaining Python test is stale relative to committed metrics.
+- Browser automation evidence was not available in the supplied session context.
+- SQLite durability depends on hosting filesystem/provider behavior.
+- Public write operations require authentication and authorization.
+- Confidence intervals and formal forecast uncertainty are not documented as implemented features.
