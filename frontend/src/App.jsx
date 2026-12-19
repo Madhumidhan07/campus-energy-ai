@@ -63,18 +63,30 @@ function DatasetManagement() {
   const [synthetic, setSynthetic] = useState(false);
   const [result, setResult] = useState(null);
   const [activeDataset, setActiveDataset] = useState(null);
+  const [modelReady, setModelReady] = useState(null);
+  const [datasetLoading, setDatasetLoading] = useState(true);
+  const [datasetError, setDatasetError] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const uploadInProgress = useRef(false);
 
   useEffect(() => {
     let active = true;
-    api.get("/dataset")
-      .then(({ data }) => {
-        if (active) setActiveDataset(data);
+    Promise.allSettled([api.get("/dataset"), api.get("/health")])
+      .then(([datasetResult, healthResult]) => {
+        if (!active) return;
+        if (datasetResult.status === "fulfilled") {
+          setActiveDataset(datasetResult.value.data);
+        } else {
+          const requestError = datasetResult.reason;
+          setDatasetError(requestError.response?.data?.detail || requestError.message || "Unable to load active dataset");
+        }
+        if (healthResult.status === "fulfilled") {
+          setModelReady(healthResult.value.data.model_ready);
+        }
       })
-      .catch((requestError) => {
-        if (active) setError(requestError.response?.data?.detail || requestError.message || "Unable to load active dataset");
+      .finally(() => {
+        if (active) setDatasetLoading(false);
       });
     return () => { active = false; };
   }, []);
@@ -98,6 +110,7 @@ function DatasetManagement() {
       setResult(data);
       setActiveDataset(data.dataset);
       window.dispatchEvent(new Event("dataset-uploaded"));
+      api.get("/health").then(({ data: healthData }) => setModelReady(healthData.model_ready)).catch(() => setModelReady(null));
     } catch (requestError) {
       if (requestError.code === "ECONNABORTED" || requestError.message?.includes("timeout")) {
         setError("Dataset upload timed out. The server may still be validating or retraining; please wait and check the dataset status before retrying.");
@@ -112,35 +125,72 @@ function DatasetManagement() {
   };
 
   return (
-    <>
-      <PageHeader title="Dataset Management" subtitle="Upload and validate a campus energy CSV" />
-      <div className="grid two">
-        <Card title="Upload dataset">
-          {publicDemoMode && <div className="error-state"><AlertTriangle /> Dataset upload and model retraining are disabled in public demonstration mode.</div>}
-          <form className="upload" onSubmit={upload}>
-            <label className="drop"><UploadCloud /><strong>{file?.name || "Choose CSV file"}</strong><input type="file" accept=".csv,text/csv" disabled={publicDemoMode} onChange={(event) => setFile(event.target.files?.[0])} /></label>
-            <label className="checkbox"><input type="checkbox" checked={synthetic} disabled={publicDemoMode} onChange={(event) => setSynthetic(event.target.checked)} /> Dataset is synthetic demonstration data</label>
-            {loading && <div className="loading" role="status"><RefreshCw className="spin" /> Validating dataset and retraining Random Forest model...</div>}
-            <button className="primary" disabled={loading || publicDemoMode}>{loading ? "Please wait..." : "Upload & retrain"}</button>
-          </form>
-        </Card>
-        <Card title="Upload result">
-          {error && <div className="error-state"><AlertTriangle /> {error}</div>}
-          {(activeDataset || result?.dataset) ? (
-            <dl className="details">
-              {result?.status && <div><dt>Status</dt><dd>{result.status}</dd></div>}
-              <div><dt>Filename</dt><dd>{(activeDataset || result?.dataset)?.filename}</dd></div>
-              <div><dt>Dataset type</dt><dd>{(activeDataset || result?.dataset)?.is_synthetic ? "Synthetic" : "Real campus data"}</dd></div>
-              <div><dt>Dataset</dt><dd>{(activeDataset || result?.dataset)?.dataset_label}</dd></div>
-              <div><dt>Rows</dt><dd>{(activeDataset || result?.dataset)?.row_count}</dd></div>
-              <div><dt>Buildings</dt><dd>{(activeDataset || result?.dataset)?.building_count}</dd></div>
-              <div><dt>Date range</dt><dd>{(activeDataset || result?.dataset)?.date_start} to {(activeDataset || result?.dataset)?.date_end}</dd></div>
-              <div><dt>Uploaded at</dt><dd>{(activeDataset || result?.dataset)?.uploaded_at_utc}</dd></div>
-            </dl>
-          ) : <Empty text="No active dataset available" />}
-        </Card>
-      </div>
-    </>
+    <div className="dataset-management-page">
+      <PageHeader
+        title="Dataset Management"
+        subtitle={publicDemoMode ? "View the active demonstration dataset" : "Upload and validate a campus energy CSV"}
+      />
+
+      {datasetLoading ? (
+        <div className="dataset-loading" role="status"><RefreshCw className="spin" /> Loading active dataset...</div>
+      ) : datasetError ? (
+        <div className="dataset-api-error" role="alert"><AlertTriangle /> <div><strong>Dataset information unavailable</strong><p>{datasetError}</p></div></div>
+      ) : (
+        <>
+          {publicDemoMode && (
+            <div className="dataset-demo-note" role="note">
+              <Info />
+              <div>
+                <strong>Synthetic demonstration dataset</strong>
+                <p>This public application uses a synthetic demonstration dataset. Dataset upload and model retraining are disabled.</p>
+              </div>
+            </div>
+          )}
+
+          <section className={`dataset-overview-grid ${publicDemoMode ? "public-demo" : ""}`}>
+            {!publicDemoMode && (
+              <Card title="Upload dataset">
+                <form className="upload" onSubmit={upload}>
+                  <label className="drop"><UploadCloud /><strong>{file?.name || "Choose CSV file"}</strong><input type="file" accept=".csv,text/csv" onChange={(event) => setFile(event.target.files?.[0])} /></label>
+                  <label className="checkbox"><input type="checkbox" checked={synthetic} onChange={(event) => setSynthetic(event.target.checked)} /> Dataset is synthetic demonstration data</label>
+                  {loading && <div className="dataset-action-loading" role="status"><RefreshCw className="spin" /> Validating dataset and retraining Random Forest model...</div>}
+                  <button className="primary" disabled={loading}>{loading ? "Please wait..." : "Upload & retrain"}</button>
+                </form>
+              </Card>
+            )}
+
+            <Card title="Active dataset">
+              {error && <div className="dataset-action-error" role="alert"><AlertTriangle /> {error}</div>}
+              {activeDataset ? (
+                <dl className="dataset-details">
+                  {result?.status && <div><dt>Status</dt><dd>{result.status}</dd></div>}
+                  <div><dt>Filename</dt><dd>{activeDataset.filename}</dd></div>
+                  <div><dt>Dataset type</dt><dd>{activeDataset.is_synthetic ? "Synthetic" : "Real campus data"}</dd></div>
+                  <div><dt>Total records</dt><dd>{activeDataset.row_count?.toLocaleString()}</dd></div>
+                  <div><dt>Buildings</dt><dd>{activeDataset.building_count?.toLocaleString()}</dd></div>
+                  <div><dt>Date range</dt><dd>{activeDataset.date_start || "—"} to {activeDataset.date_end || "—"}</dd></div>
+                  <div><dt>Model status</dt><dd><span className={`dataset-model-status ${modelReady === true ? "ready" : modelReady === false ? "not-ready" : "unavailable"}`}>{modelReady === true ? "Ready" : modelReady === false ? "Not ready" : "Unavailable"}</span></dd></div>
+                </dl>
+              ) : <Empty text="No active dataset available" />}
+            </Card>
+          </section>
+
+          <Card title="Dataset columns" className="dataset-columns-card">
+            <div className="table-wrap">
+              <table className="dataset-columns-table">
+                <thead><tr><th>Column</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>timestamp</code></td><td>Date</td><td>Daily observation date</td></tr>
+                  <tr><td><code>building_id</code></td><td>Identifier</td><td>Campus building identifier</td></tr>
+                  <tr><td><code>building_name</code></td><td>Text</td><td>Human-readable campus building name</td></tr>
+                  <tr><td><code>energy_consumption_kwh</code></td><td>Numeric</td><td>Daily energy consumption in kilowatt-hours</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </>
+      )}
+    </div>
   );
 }
 
